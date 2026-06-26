@@ -1,0 +1,11 @@
+{% extends "writers/base.html" %}
+{% block content %}
+<h2>Писатели</h2>
+
+<p>Выберите писателя:</p>
+<ul>
+  {% for key, name in writers %}
+    <li><a href="{% url 'writer_detail' name=key %}">{{ name }}</a></li>
+  {% endfor %}
+</ul>
+{% endblock %}

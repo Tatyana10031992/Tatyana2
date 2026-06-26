@@ -1,0 +1,16 @@
+{% extends "writers/base.html" %}
+{% block content %}
+<h2>{{ title }}</h2>
+
+<ol>
+  {% for book in books %}
+    {% with forloop.counter as pos %}
+      <li>
+        <a href="{% url 'book_detail' position=pos %}">
+          «{{ book.title }}» — {{ book.author }}
+        </a>
+      </li>
+    {% endwith %}
+  {% endfor %}
+</ol>
+{% endblock %}

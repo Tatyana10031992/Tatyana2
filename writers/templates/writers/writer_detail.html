@@ -1,0 +1,17 @@
+{% extends "writers/base.html" %}
+{% block content %}
+<h2>{{ writer.name }}</h2>
+<p>{{ writer.bio }}</p>
+
+<h3>Произведения</h3>
+<ul>
+  {% for book in writer.books %}
+    <li>
+      <a href="{% url 'writer_book_detail' writer_name=name book_slug=book.slug %}">
+        {{ book.title }}
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

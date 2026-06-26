@@ -1,0 +1,8 @@
+{% extends "writers/base.html" %}
+{% block content %}
+<h2>{{ book.title }}</h2>
+<p><strong>Автор:</strong> <a href="{% url 'writer_detail' name=writer_name %}">{{ writer.name }}</a></p>
+<p><strong>Описание:</strong> {{ book.desc }}</p>
+
+<a href="{% url 'writer_detail' name=writer_name %}">← Вернуться к писателю</a>
+{% endblock %}
